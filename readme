@@ -1,0 +1,194 @@
+# Premium Calculator Web Application
+
+A modern, feature-rich, and responsive Calculator Web Application developed using **HTML, CSS, and Vanilla JavaScript** as part of the **CodeAlpha Frontend Development Internship**.
+
+Designed with a premium glassmorphism-inspired UI, advanced functionality, keyboard support, and a seamless user experience, this project goes beyond a basic calculator and showcases modern frontend development skills.
+
+---
+
+## 👩‍💻 Developed By
+
+**Misbah Khurshid**
+Frontend Development Intern
+**CodeAlpha Internship Program**
+
+---
+
+## 📌 Project Overview
+
+This calculator is built to provide a smooth and intuitive user experience while demonstrating strong frontend development concepts such as:
+
+* Responsive Web Design
+* DOM Manipulation
+* Event Handling
+* Local Storage
+* Keyboard Interactions
+* Modern UI/UX Design
+* JavaScript Logic Implementation
+
+Unlike traditional calculators, this application includes additional productivity features and a polished user interface to enhance usability and visual appeal.
+
+---
+
+## ✨ Features
+
+### Core Calculator Functions
+
+* Addition (+)
+* Subtraction (-)
+* Multiplication (×)
+* Division (÷)
+* Decimal Number Support
+* Positive/Negative Toggle (+/-)
+* Percentage (%)
+* Square (x²)
+* Square Root (√)
+
+### Advanced Features
+
+* Real-Time Result Preview
+* Calculation History Panel
+* Reuse Previous Calculations
+* Clear History Option
+* Copy Result to Clipboard
+* Calculation Counter
+* Smart Error Handling
+* Division by Zero Protection
+
+### Keyboard Support
+
+Supports:
+
+* Number Keys (0–9)
+* Arithmetic Operators
+* Enter (=)
+* Backspace (Delete Last Character)
+* Escape (Clear Screen)
+* Decimal Point
+
+### Theme & Storage
+
+* Dark Mode
+* Light Mode
+* Theme Preference Saved
+* History Saved in Local Storage
+* Last Result Saved
+* Calculation Counter Persistence
+
+### UI/UX Enhancements
+
+* Premium Glassmorphism Design
+* Animated Background Effects
+* Smooth Hover Animations
+* Interactive Button Effects
+* Responsive Layout
+* Toast Notifications
+* Modern Typography
+* Professional User Experience
+
+---
+
+## 🛠️ Technologies Used
+
+* HTML5
+* CSS3
+* JavaScript (ES6)
+* Local Storage API
+
+---
+
+## 📂 Project Structure
+
+```text
+Calculator/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
+
+---
+
+## 🚀 How to Run
+
+1. Download or clone the repository.
+
+```bash
+git clone <repository-link>
+```
+
+2. Open the project folder.
+
+3. Run the application by opening:
+
+```text
+index.html
+```
+
+in your browser.
+
+No additional installation or dependencies are required.
+
+---
+
+## 🎯 Internship Task Requirements Covered
+
+✔ Create a Calculator using HTML, CSS, and JavaScript
+✔ Implement Arithmetic Operations (+, −, ×, ÷)
+✔ Design a User Interface with Buttons and Display
+✔ Handle User Input
+✔ Clear Screen Functionality
+✔ Real-Time Result Display
+✔ Keyboard Support (Bonus)
+✔ Enhanced Styling and UI/UX (Bonus)
+
+---
+
+## 📱 Responsive Design
+
+The calculator is fully responsive and optimized for:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile Devices
+
+---
+
+## 📸 Screenshots
+
+Add project screenshots here after deployment.
+
+```text
+screenshots/
+├── desktop-view.png
+├── mobile-view.png
+└── dark-mode.png
+```
+
+---
+
+## 🌟 Learning Outcomes
+
+Through this project, the following frontend concepts were practiced:
+
+* Responsive Design Principles
+* Modern UI/UX Design
+* JavaScript Event Handling
+* DOM Manipulation
+* Local Storage Management
+* Keyboard Accessibility
+* Interactive User Interfaces
+
+---
+
+## 📄 License
+
+This project was developed for educational and internship purposes under the CodeAlpha Frontend Development Internship Program.
+
+---
+
+### Thank You
+
+Thank you to **CodeAlpha** for providing this opportunity to enhance and showcase frontend development skills.

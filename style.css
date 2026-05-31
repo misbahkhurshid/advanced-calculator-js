@@ -1,0 +1,683 @@
+/* ============================================================
+   CALCULUS — Premium Calculator
+   Style Architecture:
+   1. Variables & Themes
+   2. Reset & Base
+   3. Background Scene
+   4. Layout
+   5. Header
+   6. Glassmorphism Card
+   7. Display Section
+   8. Buttons
+   9. History Panel
+   10. Toast System
+   11. Animations
+   12. Responsive
+   ============================================================ */
+
+/* ─── 1. Variables & Themes ─────────────────────────────── */
+:root {
+  /* Dark theme (default) */
+  --bg-deep:       #060e1a;
+  --bg-base:       #09152a;
+  --bg-surface:    #0e1f3a;
+
+  --glass-bg:      rgba(14, 28, 55, 0.55);
+  --glass-border:  rgba(59, 130, 246, 0.18);
+  --glass-shadow:  0 8px 64px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255,255,255,0.04) inset;
+  --glass-blur:    20px;
+
+  --accent:        #3b82f6;
+  --accent-light:  #60a5fa;
+  --accent-glow:   rgba(59, 130, 246, 0.35);
+  --accent-muted:  #38bdf8;
+
+  --text-primary:  #f0f6ff;
+  --text-secondary:#94a3b8;
+  --text-muted:    #4a6080;
+
+  --btn-num-bg:    rgba(255, 255, 255, 0.06);
+  --btn-num-hover: rgba(255, 255, 255, 0.11);
+  --btn-func-bg:   rgba(59, 130, 246, 0.12);
+  --btn-func-hover:rgba(59, 130, 246, 0.22);
+  --btn-op-bg:     rgba(56, 189, 248, 0.14);
+  --btn-op-hover:  rgba(56, 189, 248, 0.26);
+
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --radius-card:   24px;
+  --radius-btn:    14px;
+  --transition:    all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: all 0.15s ease;
+}
+
+[data-theme="light"] {
+  --bg-deep:       #e8eff8;
+  --bg-base:       #dce6f4;
+  --bg-surface:    #cddaee;
+
+  --glass-bg:      rgba(240, 246, 255, 0.72);
+  --glass-border:  rgba(59, 130, 246, 0.22);
+  --glass-shadow:  0 8px 64px rgba(100, 140, 200, 0.25), 0 1px 0 rgba(255,255,255,0.7) inset;
+
+  --text-primary:  #0f1f3a;
+  --text-secondary:#3a5070;
+  --text-muted:    #7a9ab8;
+
+  --btn-num-bg:    rgba(255, 255, 255, 0.65);
+  --btn-num-hover: rgba(255, 255, 255, 0.85);
+  --btn-func-bg:   rgba(59, 130, 246, 0.12);
+  --btn-func-hover:rgba(59, 130, 246, 0.22);
+  --btn-op-bg:     rgba(56, 189, 248, 0.18);
+  --btn-op-hover:  rgba(56, 189, 248, 0.30);
+
+  --border-subtle: rgba(59, 130, 246, 0.12);
+}
+
+/* ─── 2. Reset & Base ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ─── 3. Background Scene ───────────────────────────────── */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  animation: blobFloat 18s ease-in-out infinite;
+}
+
+.blob-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #3b82f6 0%, #1e40af 100%);
+  top: -200px; left: -150px;
+  animation-delay: 0s;
+  animation-duration: 20s;
+}
+
+.blob-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #38bdf8 0%, #0284c7 100%);
+  bottom: -100px; right: -100px;
+  animation-delay: -8s;
+  animation-duration: 25s;
+}
+
+.blob-3 {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, #818cf8 0%, #4338ca 100%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -4s;
+  animation-duration: 30s;
+  opacity: 0.13;
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(40px, -30px) scale(1.07); }
+  66%       { transform: translate(-25px, 20px) scale(0.95); }
+}
+
+/* ─── 4. Layout ─────────────────────────────────────────── */
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100vh;
+}
+
+/* ─── 5. Header ─────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calc-counter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-family: 'DM Mono', monospace;
+  color: var(--text-muted);
+  background: var(--btn-num-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 4px 10px;
+  user-select: none;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: relative;
+  width: 52px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--btn-func-bg);
+  border: 1px solid var(--glass-border);
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.toggle-track {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+[data-theme="light"] .toggle-track { transform: translateX(26px); }
+
+.toggle-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  transition: opacity 0.2s;
+}
+.dark-icon { left: 7px; }
+.light-icon { right: 6px; }
+[data-theme="dark"] .light-icon { opacity: 0.4; }
+[data-theme="light"] .dark-icon { opacity: 0.4; }
+
+/* ─── 6. Glassmorphism Card ─────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.calc-card {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Subtle shine on card */
+.calc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  pointer-events: none;
+}
+
+/* ─── 7. Display Section ────────────────────────────────── */
+.display-section {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.10);
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.display-inner {
+  text-align: right;
+  flex: 1;
+}
+
+.expression-line {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(1.6rem, 7vw, 2.8rem);
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  word-break: break-all;
+  transition: font-size 0.2s ease;
+  min-height: 1.3em;
+}
+
+.expression-line.shrink { font-size: clamp(1rem, 4.5vw, 1.5rem); }
+
+.preview-line {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  min-height: 1.4em;
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+
+.preview-line.active { color: var(--accent-light); }
+
+.result-line {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(2rem, 9vw, 3.6rem);
+  font-weight: 300;
+  color: var(--accent-light);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-top: 2px;
+  min-height: 0;
+  transform-origin: right center;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.result-line.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.display-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--btn-num-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 5px 10px;
+  transition: var(--transition-fast);
+}
+
+.copy-btn:hover {
+  color: var(--accent-light);
+  border-color: var(--accent-glow);
+  background: var(--btn-func-bg);
+}
+
+/* ─── 8. Buttons ────────────────────────────────────────── */
+.buttons-section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  padding: 18px 16px 20px;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  height: 62px;
+  border-radius: var(--radius-btn);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  transition: var(--transition);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ripple */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.btn:active::after {
+  opacity: 1;
+  transform: scale(2.5);
+  transition: none;
+}
+
+/* Number buttons */
+.btn-num {
+  background: var(--btn-num-bg);
+  border-color: var(--border-subtle);
+}
+
+.btn-num:hover {
+  background: var(--btn-num-hover);
+  border-color: rgba(255,255,255,0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.btn-num:active { transform: scale(0.95) translateY(0); }
+
+/* Function buttons */
+.btn-func {
+  background: var(--btn-func-bg);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: var(--accent-light);
+}
+
+.btn-func:hover {
+  background: var(--btn-func-hover);
+  border-color: rgba(59, 130, 246, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.18);
+}
+
+.btn-func:active { transform: scale(0.95); }
+
+.btn-sm-label { font-size: 0.9rem; }
+
+/* Operator buttons */
+.btn-op {
+  background: var(--btn-op-bg);
+  border-color: rgba(56, 189, 248, 0.22);
+  color: var(--accent-muted);
+  font-size: 1.3rem;
+}
+
+.btn-op:hover {
+  background: var(--btn-op-hover);
+  border-color: rgba(56, 189, 248, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
+}
+
+.btn-op:active { transform: scale(0.95); }
+
+.btn-op.active-op {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: var(--accent-muted);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+}
+
+/* Equals button */
+.btn-equals {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #1e40af 100%);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 400;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+}
+
+.btn-equals:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(59, 130, 246, 0.5);
+}
+
+.btn-equals:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+/* Wide button (0 spans 2 columns in last row) */
+.btn.wide { grid-column: span 2; }
+
+/* ─── 9. History Panel ──────────────────────────────────── */
+.history-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.clear-history-btn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  transition: var(--transition-fast);
+}
+
+.clear-history-btn:hover {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.history-list {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+.history-list::-webkit-scrollbar { width: 4px; }
+.history-list::-webkit-scrollbar-track { background: transparent; }
+.history-list::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+
+.history-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 20px;
+  font-style: italic;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: var(--transition-fast);
+  animation: historySlideIn 0.28s ease both;
+}
+
+.history-item:hover {
+  background: var(--btn-num-bg);
+}
+
+.history-item .expr {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.history-item .res {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent-light);
+}
+
+/* ─── 10. Toast System ──────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  animation: toastIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.toast.hide {
+  animation: toastOut 0.25s ease both;
+}
+
+.toast-icon { font-size: 14px; }
+
+/* ─── 11. Animations ────────────────────────────────────── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(8px) scale(0.95); }
+}
+
+@keyframes historySlideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Initial load animation */
+.calc-card { animation: fadeInUp 0.5s ease 0.1s both; }
+.history-panel { animation: fadeInUp 0.5s ease 0.25s both; }
+.app-header { animation: fadeInUp 0.4s ease 0s both; }
+
+/* Error shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+.display-section.error { animation: shake 0.4s ease; }
+
+/* ─── 12. Responsive ────────────────────────────────────── */
+@media (min-width: 600px) {
+  .app-wrapper { padding: 40px 20px 60px; }
+  .btn { height: 66px; }
+  .display-section { padding: 32px 28px 24px; min-height: 160px; }
+}
+
+@media (min-width: 900px) {
+  .app-wrapper {
+    max-width: 440px;
+    padding: 60px 0 80px;
+    justify-content: center;
+    min-height: unset;
+    margin: 0 auto;
+  }
+  body { display: flex; align-items: center; justify-content: center; }
+}
+
+@media (max-width: 380px) {
+  .btn { height: 56px; font-size: 1rem; border-radius: 11px; }
+  .buttons-section { gap: 7px; padding: 14px 12px 16px; }
+  .display-section { padding: 20px 18px 16px; min-height: 120px; }
+  .expression-line { font-size: 1.5rem; }
+}
+
+/* Light theme adjustments */
+[data-theme="light"] .bg-scene .blob { opacity: 0.12; }
+[data-theme="light"] .btn-num { box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+[data-theme="light"] #particles-canvas { opacity: 0.2; }
